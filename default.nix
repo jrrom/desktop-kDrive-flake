@@ -2,11 +2,11 @@
 
 let
   pname = "kDrive";
-  version = "3.8.5.2";
+  version = "3.8.8.1";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/jrrom/desktop-kDrive-flake/releases/download/3.8.5.2/kDrive-3.8.5.2-amd64.AppImage";
-    hash = "sha256-8ec7d+HI89GSCKR8evgBtVy2qEzdrzPl97tPvvRzZAI=";
+    url = "https://github.com/jrrom/desktop-kDrive-flake/releases/download/3.8.8.1/kDrive-3.8.8.1-amd64.AppImage";
+    hash = "sha256-hZhU3mpHzx2zStyCp+hB1lB99j4u0jak4bkBm5TbXFc=";
   };
 
   appimageContents = pkgs.appimageTools.extract {
