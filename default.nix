@@ -8,7 +8,7 @@ let
 
   src = pkgs.fetchurl {
     url  = "https://download.storage.infomaniak.com/drive/desktopclient/kDrive-3.8.9.2-amd64.AppImage";
-    hash = "sha256-cb0c8014cedd0c003f7fa076ec9a3ac7e93b5eca476cb86207b8cd4f657f7e97="
+    hash = "sha256-2FNJVCfXrBkzTT7loO8c4ztmwuauEvCCkwIsSlZz2d8=";
   };
 # END
 

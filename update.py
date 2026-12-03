@@ -9,6 +9,7 @@ import subprocess
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import shlex
+import base64
 
 
 KDRIVE_URL: str = "https://www.infomaniak.com/drive/latest"
@@ -24,15 +25,15 @@ download: dict[str, str] = r.json()["linux-amd64"]
 download_link   : str = download["downloadurl"]
 download_version: str = download["version"]
 
-m.update(download_link.encode("utf-8"))
-download_hash : str = "sha256-" + m.hexdigest() + "="
+data = requests.get(download_link, timeout=120).content
+download_hash = "sha256-" + base64.b64encode(hl.sha256(data).digest()).decode()
 
 new_text: str = f"""# START
   version = "{download_version}";
 
   src = pkgs.fetchurl {{
     url  = "{download_link}";
-    hash = "{download_hash}"
+    hash = "{download_hash}";
   }};
 # END"""
 
