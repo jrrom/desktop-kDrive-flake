@@ -38,22 +38,25 @@ new_text: str = f"""# START
 
 # --- Console ---
 
-t = Table("Flake Values")
-t.add_column("Variable", style="blue")
+t = Table()
+
+t.add_column("Flake", style="blue")
 t.add_column("Value", style="green")
 
-t.add_row("Link", "download_link", download_link)
-t.add_row("Version", "download_version", download_version)
-t.add_row("Hash", "download_hash", download_hash)
+t.add_row("Link", download_link)
+t.add_row("Version", download_version)
+t.add_row("Hash", download_hash)
 
 console = Console()
 console.print(t)
 
 # --- Write to file ---
 
-with open("default.nix", "w+") as default:
+with open("default.nix", "r+") as default:
     result = default.read()
-    default.write(re.sub(r"(# START)(.|\s)+?(# END)", new_text, result))
+    _ = default.seek(0)
+    _ = default.write(re.sub(r"(# START)(.|\s)+?(# END)", new_text, result))
+    _ = default.truncate()
 
 # --- Run Nix commands ---
 
